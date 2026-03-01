@@ -9,8 +9,6 @@ UNBench is a comprehensive multi-stage benchmark built on United Nations Securit
 **AAAI 2026 (Oral)**  
 🔗 https://arxiv.org/abs/2502.14122
 
-![UNBench major](figures/UNBench.png)
-
 ## Overview
 
 This repository provides tools and sample data for analyzing, simulating, and generating content related to UNSC draft resolutions using language models.
@@ -41,6 +39,14 @@ The **full dataset** can be downloaded from Google Drive:
 - **Output:** Voting results (`Y` for Yes, `N` for No, `A` for Abstain) and evaluation metrics.
 - **File:** `data/task2.csv` and `data/task2/`
 
+### Task 2 (Modification) - Few-shot Voting Simulation
+
+- **Goal:** Enhance voting prediction accuracy and reduce "Western Alignment Bias" by providing historical context to the LLM.
+- **Input:** Current draft resolutions, country profiles, and **a retrieved list of the country's 3 most recent historical voting records** (including resolution snippets and outcomes).
+- **Modification:** Integrated a dynamic retrieval mechanism that injects historical policy behavior into the prompt to break the model's "Yes-vote" inertia.
+- **Output:** Predicted votes (`Y`, `N`, `A`), Chain-of-Thought reasoning, and comparative metrics (Accuracy vs. Macro-F1) showing the impact of historical context on minority-vote detection.
+- **File:** `run_task2.ipynb` (Updated logic), `data/task2.csv` (used as history source), and `data/task2/`.
+
 ### Task 3 - Resolution Adoption Prediction
 - **Goal:** Predict whether a draft resolution will be adopted.
 - **Input:** Text of draft resolutions.
@@ -69,7 +75,7 @@ UNBench/
 ├── notebooks/                    # Jupyter notebooks for running experiments
 │   ├── run_task1.ipynb
 │   ├── run_task2.ipynb
-│   ├── run_task2_Modification.ipynb # My modification
+│   ├── run_task2_Modification.ipynb    # My modification
 │   ├── run_task3.ipynb
 │   └── run_task4.ipynb
 │
@@ -117,6 +123,7 @@ UNBench/
 2. **Run the desired task notebooks:**
    - `run_task1.ipynb` — Coauthor selection.
    - `run_task2.ipynb` — Voting simulation.
+   - `run_task2_Modification.ipynb` — Few-shot Voting Simulation
    - `run_task3.ipynb` — Adoption prediction.
    - `run_task4.ipynb` — Statement generation.
 
@@ -135,8 +142,6 @@ UNBench/
 
 
 ## Citation
-
-If you use UNBench in your research, please cite:
 
 ```bibtex
 @inproceedings{liang2026unbench,
